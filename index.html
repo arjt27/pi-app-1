@@ -90,11 +90,10 @@
     <section class="box">
       <h2>About Rainbow and Bites</h2>
       <p>Welcome to <strong>Rainbow and Bites</strong>—a single-screen browser toy for a quick. Check New York, Chicago, and Los Angeles for live weather conditions and temperatures alongside local time skies, complete with rooftops, building silhouettes, a drifting plane, and trees along the hills. Drag right on the rainbow or hills to move them, or switch to Line, Oval, or Box mode to sketch your own lines and shapes across the skyscape before tapping for a fresh snack idea.</p>
-      <p>Pi Sign-In: optional sign-in via Pi Browser for a personal greeting, with Sandbox toggle for testing.</p>
+      <p>Pi Sign-In: optional sign-in via Pi Browser for a personal greeting.</p>
       <div class="auth-row">
         <span id="piStat">Guest mode (not signed in)</span>
         <div class="auth-actions">
-          <button class="pi-btn on" id="piSandboxBtn" type="button">Sandbox: ON</button>
           <button class="pi-btn" id="piLoginBtn" type="button">Sign in with Pi</button>
           <button class="pi-btn sub" id="piClearBtn" type="button" hidden>Clear</button>
         </div>
@@ -143,7 +142,7 @@
       { x: 816, w: 44, h: 56, roof: "pitched" }
     ];
 
-    var cityIdx = 0, snackBag = [], lastSnack = "", isDaily = true, signedInUser = "", sandboxMode = true;
+    var cityIdx = 0, snackBag = [], lastSnack = "", isDaily = true, signedInUser = "";
     var toolMode = "drag", drawColor = "#fef08a", drawings = [], activeShape = null, dragTarget = null;
     var dragLastX = 0, dragLastY = 0, hillLift = 0, hillShift = 0, activePointerId = null;
 
@@ -569,22 +568,18 @@
     function initPiSdk() {
       if (!hasPiSdk()) return false;
       try {
-        window.Pi.init({ version: "2.0", sandbox: sandboxMode });
+        window.Pi.init({ version: "2.0", sandbox: false });
         return true;
       } catch (e) { return false; }
     }
     function syncPiAuthUI() {
-      var statEl = $("piStat"), btnEl = $("piLoginBtn"), clearEl = $("piClearBtn"), sbBtn = $("piSandboxBtn");
-      if (sbBtn) {
-        sbBtn.textContent = sandboxMode ? "Sandbox: ON" : "Sandbox: OFF";
-        sbBtn.classList.toggle("on", sandboxMode);
-      }
+      var statEl = $("piStat"), btnEl = $("piLoginBtn"), clearEl = $("piClearBtn");
       if (signedInUser) {
-        if (statEl) statEl.textContent = "Signed in as @" + signedInUser + (sandboxMode ? " [Sandbox]" : "");
+        if (statEl) statEl.textContent = "Signed in as @" + signedInUser;
         if (btnEl) btnEl.textContent = "Refresh Pi Sign-In";
         if (clearEl) clearEl.hidden = false;
       } else {
-        if (statEl) statEl.textContent = "Guest mode (not signed in)" + (sandboxMode ? " · Sandbox ON" : "");
+        if (statEl) statEl.textContent = "Guest mode (not signed in)";
         if (btnEl) btnEl.textContent = "Sign in with Pi";
         if (clearEl) clearEl.hidden = true;
       }
